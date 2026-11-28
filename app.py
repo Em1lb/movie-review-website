@@ -9,6 +9,9 @@ import sqlite3
 app = Flask(__name__)
 app.secret_key = config.secret_key
 
+def check_login():
+    if "user_id" not in session:
+        abort(403)
 
 @app.route("/")
 def index():
@@ -34,10 +37,13 @@ def show_review(review_id):
 
 @app.route("/new_item")
 def new_item():
+    check_login()
     return render_template("new_item.html")
 
 @app.route("/create_item", methods=["POST"])
 def create_item():
+    check_login()
+
     title = request.form["title"]
     body = request.form["body"]
     user_id = session["user_id"]
@@ -48,6 +54,7 @@ def create_item():
 
 @app.route("/edit_review/<int:review_id>")
 def edit_review(review_id):
+    check_login()
     review = reviews.get_review(review_id)
     if not review:
         abort(404)
@@ -57,6 +64,7 @@ def edit_review(review_id):
 
 @app.route("/update_item", methods=["POST"])
 def update_item():
+    check_login()
     review_id = request.form["review_id"]
     review = reviews.get_review(review_id)
     if not review:
@@ -74,6 +82,7 @@ def update_item():
 
 @app.route("/remove_review/<int:review_id>", methods=["GET", "POST"])
 def remove_review(review_id):
+    check_login()
     review = reviews.get_review(review_id)
     if not review:
         abort(404)
@@ -134,7 +143,8 @@ def login():
 
 @app.route("/logout")
 def logout():
-    del session["user_id"]
-    del session["username"]
+    if "user_id" in session:
+        del session["user_id"]
+        del session["username"]
     return redirect("/")
  

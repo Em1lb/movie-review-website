@@ -14,11 +14,14 @@
   <p>
     <a href="/logout">Log out</a>
   </p>
-  {% endif %}
   <p>
-    <a href="/login">Login</a>
-    <a href="/register">Register</a>
     <a href="/new_item">New review</a>
+  </p>
+  {% else %}
+    <a href="/register">Register</a>
+    <a href="/login">Login</a>
+  {% endif %}
+  <p>   
     <a href="/search">Search</a>
   </p>
   <h2> Reviews </h2>
