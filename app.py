@@ -15,6 +15,16 @@ def index():
     all_reviews =  reviews.get_reviews()
     return render_template("index.html", reviews=all_reviews)
 
+@app.route("/search")
+def Search():
+    query = request.args.get("query")
+    if query:
+        results = reviews.find_reviews(query)
+    else:
+        query = ""
+        results = []
+    return render_template("search.html", query=query, results=results)
+
 @app.route("/review/<int:review_id>")
 def show_review(review_id):
     review = reviews.get_review(review_id)

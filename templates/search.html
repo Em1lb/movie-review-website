@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Search</title>
+</head>
+
+<body>
+  <h1>Search for reviews</h1>
+
+  <form action="/search" method="get">
+    <p>
+    <input type="text" name="query" value="{{ query  }}">
+    </p>
+    <input type="submit" value="Search">
+  </form>
+  
+  <p>
+    <a href="/">Return</a>
+  </p>
+  {% if query %}
+  <h2>Results</h2>
+  {% endif %}
+
+  <ul>
+    {% for review in results %}
+    <li><a href="/review/{{ review.id }}">{{ review.title }}</a></li>
+    {% endfor %}
+  </ul>
+</body>
+
+</html>
