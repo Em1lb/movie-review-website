@@ -4,6 +4,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import db
 import config
 import reviews
+import users
 import sqlite3
 
 app = Flask(__name__)
@@ -17,6 +18,16 @@ def check_login():
 def index():
     all_reviews =  reviews.get_reviews()
     return render_template("index.html", reviews=all_reviews)
+
+@app.route("/user/<int:user_id>")
+def show_user(user_id):
+    user = users.get_user(user_id)
+    if not user:
+        abort(404)
+    reviews = users.get_reviews(user_id)
+
+    return render_template("show_user.html", user=user, reviews=reviews)
+
 
 @app.route("/search")
 def Search():
@@ -45,7 +56,11 @@ def create_item():
     check_login()
 
     title = request.form["title"]
+    if len(title) > 100:
+        abort(403)
     body = request.form["body"]
+    if len(body) > 5000:
+        abort(403)
     user_id = session["user_id"]
 
     reviews.add_review(title, body, user_id)

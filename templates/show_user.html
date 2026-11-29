@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>User {{ user.username }}</title>
+</head>
+
+<body>
+  <h1>User {{ user.username }}</h1>
+  <p>
+    User has {{ reviews | count }} reviews
+  </p>
+  <h2> Reviews </h2>
+<ul>
+  {% for review in reviews %}
+  <li><a href="/review/{{ review.id }}">{{ review.title }}</a></li>
+  {% endfor %}
+</ul>
+<p>
+  <a href="/">Return</a>
+</p>
+</body>
+
+
+</html>
