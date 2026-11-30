@@ -1,7 +1,7 @@
 # movie-review-website
 Website for reviewing movies
 
-- Users can review and rate movies. The reviews include the basic information of the movies being reviewed.
+- Users can review movies.
 - Users can see all the reviews posted on the website.
 - Users can create accounts and log into the website.
 - Users can create, edit and remove their own reviews.
@@ -10,7 +10,7 @@ Website for reviewing movies
 - Users can choose classifications for a review:
 	* Genre
 	* Language
-- Users can comment on other users' reviews. 
+- Users can comment on other users' reviews. (Not yet implemented)
 
 ## Testing the application
 
@@ -24,6 +24,7 @@ Website for reviewing movies
 3. Create the database:
    ```
    sqlite3 database.db < schema.sql
+   sqlite3 database.db < init.sql
    ```
 4. Start the application:
    ```
