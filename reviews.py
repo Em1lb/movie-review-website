@@ -1,5 +1,17 @@
 import db
 
+def get_all_classes():
+    sql = "SELECT title, value FROM classes ORDER BY id"
+    result = db.query(sql)
+
+    classes = {}
+    for title, value in result:
+        classes[title] = []
+    for title, value in result:
+        classes[title].append(value)
+
+    return classes
+
 def add_review(title, body, user_id, classes):
     sql = "INSERT INTO reviews (title, body, user_id) VALUES (?, ?, ?)"
     db.execute(sql, [title, body, user_id])
@@ -44,9 +56,12 @@ def update_review(review_id, title, body):
     db.execute(sql, [title, body, review_id])
 
 def remove_review(review_id):
-    sql = "DELETE FROM reviews WHERE id = ?"
+    sql = "DELETE FROM review_classes WHERE review_id = ?"
     db.execute(sql, [review_id])
 
+    sql = "DELETE FROM reviews WHERE id = ?"
+    db.execute(sql, [review_id])
+    
 def find_reviews(query):
     sql = """
     SELECT id, title

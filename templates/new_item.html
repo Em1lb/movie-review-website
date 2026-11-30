@@ -15,28 +15,19 @@
       Add a review: <br />
       <textarea name="body" rows="8" cols="40"></textarea>
     </p>
+    {% for class in classes %}
+    <p>
+      {{ class }}: <br />
+      <select name="classes">
+        <option value="{{ option }}">(Select)</option>
+      {% for option in classes[class] %}
+        <option value="{{ class }}:{{ option }}">{{ option }}</option>
+      {% endfor %}
+      </select>
+    </p>
+    {% endfor %}
     <input type="submit" value="Create review" /> 
     <p>
-      Genre: <br />
-      <select name="genre">
-        <option value="">select</option>
-        <option value="drama">drama</option>
-        <option value="fantasy">fantasy</option>
-        <option value="sci-fi">sci-fi</option>
-        <option value="action">action</option>
-        <option value="other">other</option>
-      </select>
-    </p>
-    <p>
-      Language: <br />
-      <select name="language">
-        <option value="">select</option>
-        <option value="english">English</option>
-        <option value="french">French</option>
-        <option value="finnish">Finnish</option>
-        <option value="other">other</option>
-      </select>
-    </p>
   </form>
 </body>
 
