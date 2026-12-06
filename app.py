@@ -173,14 +173,14 @@ def create():
     password1 = request.form["password1"]
     password2 = request.form["password2"]
     if password1 != password2:
-        return "VIRHE: salasanat eivät ole samat"
+        return "Passwords don't match"
     
     try:
         users.create_user(username, password1)
     except sqlite3.IntegrityError:
-        return "VIRHE: tunnus on jo varattu"
+        return "Account is already taken"
     
-    return "Tunnus luotu"    
+    return "Account created"    
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -198,7 +198,7 @@ def login():
             session["username"] = username
             return redirect("/")
         else:
-            return "VIRHE: väärä tunnus tai salasana"
+            return "Incorrect username or password"
 
 @app.route("/logout")
 def logout():
