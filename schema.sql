@@ -23,3 +23,11 @@ CREATE TABLE review_classes (
 	title TEXT,
 	value TEXT
 );
+
+CREATE TABLE comments (
+    id INTEGER PRIMARY KEY,
+    review_id INTEGER REFERENCES reviews,
+    user_id INTEGER REFERENCES users,
+    content TEXT,
+    sent_at TEXT
+);

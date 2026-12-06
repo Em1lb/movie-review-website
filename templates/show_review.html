@@ -22,12 +22,31 @@
   {% if classes %}
   <p>
     Classes:
-    <ul>
-      {% for class in classes %}
-      <li>{{ class.title }} : {{ class.value }}</li>
-      {% endfor %}
-    </ul>
   </p>
+  <ul>
+    {% for class in classes %}
+    <li>{{ class.title }} : {{ class.value }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  
+  <h2>Comments</h2>
+  {% for comment in comments %}
+  <p>
+    <a href="/user/{{ comment.user_id }}">{{ comment.username }}</a>
+    ({{ comment.sent_at }}): <br />
+    {{ comment.content }}
+  </p>
+  {% endfor %}
+
+  {% if session.user_id %}
+  <form action="/create_comment" method="post">
+    <p>
+      <textarea name="content" rows="4" cols="40" maxlength="1000"></textarea>
+    </p>
+    <input type="hidden" name="review_id" value="{{ review.id }}" />
+    <input type="submit" value="Send comment" />
+  </form>
   {% endif %}
   <p>
     <a href="/">Return</a>

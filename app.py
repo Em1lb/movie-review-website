@@ -4,6 +4,7 @@ import db
 import config
 import reviews
 import users
+import comments
 import sqlite3
 
 app = Flask(__name__)
@@ -43,7 +44,8 @@ def show_review(review_id):
     if not review:
         abort(404)
     classes = reviews.get_classes(review_id)
-    return render_template("show_review.html", review=review, classes=classes)
+    review_comments = comments.get_comments(review_id)
+    return render_template("show_review.html", review=review, classes=classes, comments=review_comments)
 
 @app.route("/new_item")
 def new_item():
@@ -109,7 +111,7 @@ def update_item():
 
     all_classes = reviews.get_all_classes()
     classes = []
-    
+
     for entry in request.form.getlist("classes"):
         if entry:
             class_title, class_value = entry.split(":")
@@ -144,7 +146,22 @@ def remove_review(review_id):
             reviews.remove_review(review_id)
             return redirect("/")
         else:
-            return redirect("/review/" + str(review_id))                         
+            return redirect("/review/" + str(review_id))
+
+@app.route("/create_comment", methods=["POST"])
+def create_comment():
+    check_login()
+    review_id = request.form["review_id"]
+    review = reviews.get_review(review_id)
+    if not review:
+        abort(404)
+
+    content = request.form["content"]
+    if not content.strip() or len(content) > 1000:
+        abort(400)
+
+    comments.add_comment(review_id, session["user_id"], content)
+    return redirect("/review/" + str(review_id))
 
 @app.route("/register")
 def register():
