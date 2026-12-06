@@ -81,11 +81,19 @@ def edit_review(review_id):
         abort(404)
     if review["user_id"] != session["user_id"]:
         abort(403)
-    return render_template("edit_review.html", review = review)
+    all_classes = reviews.get_all_classes()
+    classes = {}
+    for my_class in all_classes:
+        classes[my_class] = ""
+    for entry in reviews.get_classes(review_id):
+        classes[entry["title"]] = entry["value"]
+
+    return render_template("edit_review.html", review = review, classes=classes, all_classes=all_classes)
 
 @app.route("/update_item", methods=["POST"])
 def update_item():
     check_login()
+
     review_id = request.form["review_id"]
     review = reviews.get_review(review_id)
     if not review:
@@ -93,11 +101,17 @@ def update_item():
     if review["user_id"] != session["user_id"]:
         abort(403)
 
+    classes = []
+    for entry in request.form.getlist("classes"):
+        if entry:
+            parts = entry.split(":")
+            classes.append((parts[0], parts[1]))
+
     title = request.form["title"]
     body = request.form["body"]
     user_id = session["user_id"]
 
-    reviews.update_review(review_id, title, body)
+    reviews.update_review(review_id, title, body, classes)
 
     return redirect("/review/" + str(review_id))
 
@@ -138,8 +152,6 @@ def create():
         return "VIRHE: tunnus on jo varattu"
     
     return "Tunnus luotu"    
-
-
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
