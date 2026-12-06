@@ -29,7 +29,7 @@
     {% endfor %}
   </ul>
   {% endif %}
-  
+
   <h2>Comments</h2>
   {% for comment in comments %}
   <p>
@@ -45,6 +45,7 @@
       <textarea name="content" rows="4" cols="40" maxlength="1000"></textarea>
     </p>
     <input type="hidden" name="review_id" value="{{ review.id }}" />
+    <input type="hidden" name="csrf_token" value="{{ session.csrf_token }}" />
     <input type="submit" value="Send comment" />
   </form>
   {% endif %}

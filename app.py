@@ -1,3 +1,4 @@
+import secrets
 from flask import Flask
 from flask import abort, redirect, render_template, request, session
 import db
@@ -12,6 +13,12 @@ app.secret_key = config.secret_key
 
 def check_login():
     if "user_id" not in session:
+        abort(403)
+
+def check_csrf():
+    if "csrf_token" not in request.form:
+        abort(403)
+    if request.form["csrf_token"] != session["csrf_token"]:
         abort(403)
 
 @app.route("/")
@@ -56,6 +63,7 @@ def new_item():
 @app.route("/create_item", methods=["POST"])
 def create_item():
     check_login()
+    check_csrf()
 
     title = request.form["title"]
     if len(title) > 100:
@@ -101,6 +109,7 @@ def edit_review(review_id):
 @app.route("/update_item", methods=["POST"])
 def update_item():
     check_login()
+    check_csrf()
 
     review_id = request.form["review_id"]
     review = reviews.get_review(review_id)
@@ -142,6 +151,7 @@ def remove_review(review_id):
         return render_template("remove_review.html", review = review)
 
     if request.method == "POST":
+        check_csrf()
         if "remove" in request.form:
             reviews.remove_review(review_id)
             return redirect("/")
@@ -151,6 +161,7 @@ def remove_review(review_id):
 @app.route("/create_comment", methods=["POST"])
 def create_comment():
     check_login()
+    check_csrf()
     review_id = request.form["review_id"]
     review = reviews.get_review(review_id)
     if not review:
@@ -191,11 +202,11 @@ def login():
         username = request.form["username"]
         password = request.form["password"]
         
-
         user_id = users.check_login(username, password)
         if user_id:
             session["user_id"] = user_id
             session["username"] = username
+            session["csrf_token"] = secrets.token_hex(16)
             return redirect("/")
         else:
             return "Incorrect username or password"
