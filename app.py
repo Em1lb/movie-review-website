@@ -36,7 +36,7 @@ def show_user(user_id):
     return render_template("show_user.html", user=user, reviews=reviews)
 
 @app.route("/search")
-def Search():
+def search():
     query = request.args.get("query")
     if query:
         results = reviews.find_reviews(query)
@@ -66,11 +66,11 @@ def create_item():
     check_csrf()
 
     title = request.form["title"]
-    if len(title) > 100:
-        abort(403)
+    if not title.strip() or len(title) > 100:
+        abort(400)
     body = request.form["body"]
-    if len(body) > 5000:
-        abort(403)
+    if not body.strip() or len(body) > 5000:
+        abort(400)
     user_id = session["user_id"]
 
     all_classes = reviews.get_all_classes()
@@ -131,7 +131,11 @@ def update_item():
             classes.append((class_title, class_value))
 
     title = request.form["title"]
+    if not title.strip() or len(title) > 100:
+        abort(400)
     body = request.form["body"]
+    if not body.strip() or len(body) > 5000:
+        abort(400)
     user_id = session["user_id"]
 
     reviews.update_review(review_id, title, body, classes)
@@ -145,7 +149,7 @@ def remove_review(review_id):
     if not review:
         abort(404)
     if review["user_id"] != session["user_id"]:
-                abort(403)
+        abort(403)
                 
     if request.method == "GET":
         return render_template("remove_review.html", review = review)
@@ -183,9 +187,14 @@ def create():
     username = request.form["username"]
     password1 = request.form["password1"]
     password2 = request.form["password2"]
+    if not username.strip() or len(username) > 20:
+        return render_template("register.html",
+                           error="Username must be 1-20 characters long")
+    if len(password1) < 8:
+        return render_template("register.html",
+                           error="Password must be at least 8 characters long")
     if password1 != password2:
         return "Passwords don't match"
-    
     try:
         users.create_user(username, password1)
     except sqlite3.IntegrityError:
