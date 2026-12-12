@@ -193,13 +193,13 @@ def create():
         return render_template("register.html",
                            error="Password must be at least 8 characters long")
     if password1 != password2:
-        return "Passwords don't match"
+        return render_template("register.html", error="Passwords don't match")
     try:
         users.create_user(username, password1)
     except sqlite3.IntegrityError:
-        return "Account is already taken"
+        return render_template("register.html", error="Account is already taken")
     
-    return "Account created"    
+    return render_template("account_created.html")
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
