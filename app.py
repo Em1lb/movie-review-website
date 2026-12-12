@@ -136,7 +136,6 @@ def update_item():
     body = request.form["body"]
     if not body.strip() or len(body) > 5000:
         abort(400)
-    user_id = session["user_id"]
 
     reviews.update_review(review_id, title, body, classes)
 
