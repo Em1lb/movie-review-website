@@ -38,6 +38,8 @@ def show_user(user_id):
 @app.route("/search")
 def search():
     query = request.args.get("query")
+    if query and len(query) > 100:
+        abort(400)
     if query:
         results = reviews.find_reviews(query)
     else:
@@ -78,7 +80,9 @@ def create_item():
     classes = []
     for entry in request.form.getlist("classes"):
         if entry:
-            class_title, class_value = entry.split(":")
+            if ":" not in entry:
+                abort(400)
+            class_title, class_value = entry.split(":", 1)
             if class_title not in all_classes:
                 abort(403)
             if class_value not in all_classes[class_title]:
@@ -123,7 +127,9 @@ def update_item():
 
     for entry in request.form.getlist("classes"):
         if entry:
-            class_title, class_value = entry.split(":")
+            if ":" not in entry:
+                abort(400)
+            class_title, class_value = entry.split(":", 1)
             if class_title not in all_classes:
                 abort(403)
             if class_value not in all_classes[class_title]:
